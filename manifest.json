@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "ID Hider",
+    "version": "2.2",
+    "description": "Hides specified elements on web pages.",
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "https://*/*",
+        "http://*/*"
+    ],
+    "action": {
+        "default_title": "ID Hider Settings",
+        "default_popup": "options.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "128": "icon.png",
+        "48": "icon.png",
+        "16": "icon.png"
+    }
+}
